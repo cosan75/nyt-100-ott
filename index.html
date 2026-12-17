@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NYT 21세기 영화 100선 · OTT 4곳</title>
+<meta name="claude:search" content="뉴욕타임스가 고른 21세기 최고의 영화 100편을 넷플릭스·웨이브·티빙·쿠팡플레이에서 볼 수 있는지 정리한 목록. 서비스별 필터와 '구독으로만' 보기, 제목·순위 검색을 제공한다. 검은 머리띠 아래 서비스 색 표시가 붙은 OTT 시청 가이드.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#666,#9a9a9a);--line:light-dark(#e4e4e4,#262626);--chip:light-dark(#f2f2f2,#1c1c1c);--pale:light-dark(#ececec,#222)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+header{background:#0e0e0e;color:#f2f2f2;padding:32px 16px 28px}
+.w{max-width:1100px;margin:0 auto}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:0 0 10px;font-weight:800}
+.sub{color:#bbb;margin:0 0 22px;max-width:62ch}
+.svcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.s{background:#1a1a1a;border-radius:8px;padding:14px}
+.s h2{margin:0 0 4px;font-size:16px;display:flex;justify-content:space-between;align-items:baseline}
+.s h2 b{font-size:30px}
+.s .tr{display:flex;height:10px;border-radius:5px;overflow:hidden;background:#2c2c2c;margin:8px 0 6px}
+.s p{margin:0;font-size:13px;color:#bbb}
+.tools{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 16px}
+.tools .w{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=search]{font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--chip);color:var(--ink);flex:1 1 180px;min-height:44px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:22px;background:var(--chip);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+label{display:flex;align-items:center;gap:6px;min-height:44px;font-size:15px;cursor:pointer}
+label input{width:20px;height:20px}
+:focus-visible{outline:3px solid #1f4dff;outline-offset:2px}
+main{padding:8px 16px 40px}
+.count{color:var(--mut);font-size:14px;margin:10px 0}
+ol{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:3em minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.rk{font-weight:800;font-size:20px;color:var(--mut);text-align:right}
+.t a{color:inherit;text-decoration:none;font-weight:600;font-size:17px}
+.t a:hover{text-decoration:underline}
+.t small{display:block;color:var(--mut);font-size:13px}
+.tg{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.tag{font-size:13px;font-weight:600;padding:3px 9px;border-radius:4px;white-space:nowrap;color:#fff}
+.tag.p{background:var(--pale);color:var(--ink);font-weight:400}
+.tag.p::after{content:" 대여·구매";color:var(--mut)}
+.no{color:var(--mut);font-size:13px}
+@media(max-width:560px){.tools{position:static}li{grid-template-columns:2.4em minmax(0,1fr)}.tg{grid-column:2;justify-content:flex-start}}
+footer{color:var(--mut);font-size:13px;padding:0 16px 40px}
+footer p{max-width:70ch}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1 id="h1">100편 중 57편은 구독만으로 봅니다</h1>
+<p class="sub">뉴욕타임스 「21세기 최고의 영화 100선」(2025)을 넷플릭스·웨이브·티빙·쿠팡플레이에서 찾았습니다. 진한 색은 구독으로 바로 보기, 옅은 색은 편당 대여·구매입니다.</p>
+<div class="svcs" id="svcs"></div>
+</div></header>
+<div class="tools"><div class="w">
+<input id="q" type="search" placeholder="제목·순위 검색 (예: 기생충, 43)" aria-label="검색">
+<div id="f" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+<label><input type="checkbox" id="so"> 구독으로 볼 수 있는 것만</label>
+</div></div>
+<main><div class="w">
+<p class="count" id="count"></p>
+<ol id="list"></ol>
+</div></main>
+<footer><div class="w">
+<p>조회 기준: 2026년 12월 16일, 키노라이츠(OTT 검색 사이트)의 작품별 제공 정보. 제공 작품은 자주 바뀌니 보기 전에 앱에서 한 번 더 확인하세요. 제목을 누르면 키노라이츠 작품 페이지가 열립니다.</p>
+<p>쿠팡플레이 ‘구독’에는 광고형 무료 시청도 포함됩니다. 100위 「슈퍼배드」는 원본 이미지에 2007년으로 적혀 있으나 실제 개봉은 2010년입니다.</p>
+</div></footer>
+<script>
+{
+const D=[[1,"기생충","Parasite",2019,2,2,2,0,2,66957],[2,"멀홀랜드 드라이브","Mulholland Drive",2001,0,2,2,0,0,379],[3,"데어 윌 비 블러드","There Will Be Blood",2007,0,0,0,0,0,32858],[4,"화양연화","In the Mood for Love",2000,2,2,2,2,2,4892],[5,"문라이트","Moonlight",2016,2,0,0,1,0,3682],[6,"노인을 위한 나라는 없다","No Country for Old Men",2007,0,2,0,2,0,11069],[7,"이터널 선샤인","Eternal Sunshine of the Spotless Mind",2004,0,1,0,2,1,11455],[8,"겟 아웃","Get Out",2017,0,1,0,2,1,2762],[9,"센과 치히로의 행방불명","Spirited Away",2001,2,1,0,1,1,12318],[10,"소셜 네트워크","The Social Network",2010,0,1,0,1,0,20983],[11,"매드 맥스: 분노의 도로","Mad Max: Fury Road",2015,2,1,0,2,0,5388],[12,"존 오브 인터레스트","The Zone of Interest",2023,0,1,2,1,0,122288],[13,"칠드런 오브 맨","Children of Men",2006,0,1,0,1,1,5189],[14,"바스터즈: 거친 녀석들","Inglourious Basterds",2009,0,1,0,2,1,46658],[15,"시티 오브 갓","City of God",2002,0,0,0,0,2,22264],[16,"와호장룡","Crouching Tiger, Hidden Dragon",2000,0,1,0,1,0,47549],[17,"브로크백 마운틴","Brokeback Mountain",2005,0,1,0,1,0,8831],[18,"이 투 마마","Y Tu Mamá También",2001,2,2,2,0,2,22263],[19,"조디악","Zodiac",2007,2,1,0,1,0,16930],[20,"더 울프 오브 월 스트리트","The Wolf of Wall Street",2013,0,2,2,1,1,26271],[21,"로얄 테넌바움","The Royal Tenenbaums",2001,0,0,0,0,0,23099],[22,"그랜드 부다페스트 호텔","The Grand Budapest Hotel",2014,0,1,0,1,0,14722],[23,"보이후드","Boyhood",2014,0,1,0,1,1,16148],[24,"그녀","Her",2013,0,2,0,1,2,10787],[25,"팬텀 스레드","Phantom Thread",2017,0,1,0,1,1,62127],[26,"추락의 해부","Anatomy of a Fall",2023,2,1,0,2,1,122294],[27,"어댑테이션","Adaptation.",2002,0,1,2,0,2,45640],[28,"다크 나이트","The Dark Knight",2008,2,1,0,2,0,2050],[29,"컨택트","Arrival",2016,0,1,0,2,0,4602],[30,"사랑도 통역이 되나요?","Lost in Translation",2003,0,1,0,1,0,38941],[31,"디파티드","The Departed",2006,2,0,0,1,0,46598],[32,"내 여자친구의 결혼식","Bridesmaids",2011,0,1,0,1,1,23488],[33,"씨민과 나데르의 별거","A Separation",2011,0,1,0,0,0,37828],[34,"월-E","WALL-E",2008,0,1,0,1,0,48078],[35,"예언자","A Prophet",2009,0,2,2,1,2,16631],[36,"시리어스 맨","A Serious Man",2009,0,1,0,0,0,38031],[37,"콜 미 바이 유어 네임","Call Me by Your Name",2017,0,1,0,2,0,62124],[38,"타오르는 여인의 초상","Portrait of a Lady on Fire",2019,2,2,2,1,2,77853],[39,"레이디 버드","Lady Bird",2017,0,1,0,1,1,61993],[40,"하나 그리고 둘","Yi Yi",2000,0,1,0,0,1,14449],[41,"아멜리에","Amélie",2001,0,2,2,1,2,22358],[42,"마스터","The Master",2012,0,2,2,0,2,10989],[43,"올드보이","Oldboy",2003,2,2,2,0,2,8841],[44,"원스 어폰 어 타임 인 할리우드","Once Upon a Time in Hollywood",2019,2,0,0,1,0,67794],[45,"머니볼","Moneyball",2011,0,1,0,2,0,48745],[46,"로마","Roma",2018,2,0,0,0,0,68294],[47,"올모스트 페이머스","Almost Famous",2000,0,1,0,1,0,44016],[48,"타인의 삶","The Lives of Others",2006,0,2,2,1,2,14254],[49,"비포 선셋","Before Sunset",2004,0,1,0,1,0,4735],[50,"업","Up",2009,0,1,0,1,0,36987],[51,"노예 12년","12 Years a Slave",2013,2,0,0,2,0,14979],[52,"더 페이버릿: 여왕의 여자","The Favourite",2018,0,0,0,1,0,66750],[53,"보랏","Borat",2006,0,1,0,0,0,48188],[54,"판의 미로","Pan's Labyrinth",2006,2,2,2,1,2,30111],[55,"인셉션","Inception",2010,2,1,0,2,0,41164],[56,"펀치 드렁크 러브","Punch-Drunk Love",2002,0,1,0,1,0,32954],[57,"베스트 쇼","Best in Show",2000,0,0,0,0,0,21276],[58,"언컷 젬스","Uncut Gems",2019,2,0,0,0,0,77355],[59,"토니 에드만","Toni Erdmann",2016,0,1,2,0,2,3637],[60,"위플래쉬","Whiplash",2014,2,2,2,2,2,16146],[61,"킬 빌 1부","Kill Bill: Vol. 1",2003,0,0,0,2,0,35264],[62,"메멘토","Memento",2000,2,2,2,2,2,13085],[63,"미스 리틀 선샤인","Little Miss Sunshine",2006,0,1,0,1,0,46530],[64,"나를 찾아줘","Gone Girl",2014,0,1,0,0,0,17728],[65,"오펜하이머","Oppenheimer",2023,0,1,0,1,1,110524],[66,"스포트라이트","Spotlight",2015,2,2,2,1,2,9934],[67,"TAR 타르","Tár",2022,0,1,0,1,1,110960],[68,"허트 로커","The Hurt Locker",2008,0,0,2,0,2,45560],[69,"언더 더 스킨","Under the Skin",2013,0,1,0,1,0,11071],[70,"렛 미 인","Let the Right One In",2008,0,2,2,0,1,11140],[71,"오션스 일레븐","Ocean's Eleven",2001,2,1,0,1,0,13493],[72,"캐롤","Carol",2015,2,1,0,1,1,10157],[73,"라따뚜이","Ratatouille",2007,0,1,0,1,0,47819],[74,"플로리다 프로젝트","The Florida Project",2017,2,2,2,2,2,62133],[75,"아무르","Amour",2012,0,0,0,0,2,41476],[76,"오 형제여, 어디에 있는가?","O Brother, Where Art Thou?",2000,0,0,0,0,0,47476],[77,"에브리씽 에브리웨어 올 앳 원스","Everything Everywhere All at Once",2022,2,2,2,2,2,104353],[78,"애프터썬","Aftersun",2022,0,2,2,1,2,115230],[79,"트리 오브 라이프","The Tree of Life",2011,0,0,0,0,0,44252],[80,"귀향","Volver",2006,0,0,0,0,2,31598],[81,"블랙 스완","Black Swan",2010,0,1,0,1,0,44526],[82,"액트 오브 킬링","The Act of Killing",2012,0,0,0,0,1,13873],[83,"인사이드 르윈","Inside Llewyn Davis",2013,0,0,0,0,0,16630],[84,"멜랑콜리아","Melancholia",2011,0,2,0,1,1,20986],[85,"앵커맨","Anchorman: The Legend of Ron Burgundy",2004,0,0,0,1,0,62503],[86,"패스트 라이브즈","Past Lives",2023,2,2,2,0,1,119392],[87,"반지의 제왕: 반지원정대","The Lord of the Rings: The Fellowship of the Ring",2001,0,1,0,2,0,5269],[88,"이삭줍는 사람들과 나","The Gleaners and I",2000,0,2,2,0,2,7345],[89,"인터스텔라","Interstellar",2014,2,1,0,2,0,10524],[90,"프란시스 하","Frances Ha",2012,0,0,0,0,2,10783],[91,"피쉬 탱크","Fish Tank",2009,0,0,0,0,0,36229],[92,"글래디에이터","Gladiator",2000,0,2,0,2,0,41967],[93,"마이클 클레이튼","Michael Clayton",2007,0,2,2,0,2,47623],[94,"마이너리티 리포트","Minority Report",2002,0,2,0,2,0,45005],[95,"사랑할 땐 누구나 최악이 된다","The Worst Person in the World",2021,2,2,2,0,2,99560],[96,"블랙 팬서","Black Panther",2018,0,1,0,1,0,62241],[97,"그래비티","Gravity",2013,2,1,0,2,0,29402],[98,"그리즐리 맨","Grizzly Man",2005,0,0,0,0,0,29571],[99,"살인의 추억","Memories of Murder",2003,2,2,2,0,2,5859],[100,"슈퍼배드","Despicable Me",2010,0,1,0,1,1,35137]];
+const S=[['넷플릭스','#e50914',4],['웨이브','#1f4dff',5],['티빙','#ff153c',6],['쿠팡플레이','#5f2ee8',7]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const any=r=>S.some(s=>r[s[2]]==2);
+document.getElementById('h1').textContent=`100편 중 ${D.filter(any).length}편은 구독만으로 봅니다`;
+document.getElementById('svcs').innerHTML=S.map(([n,c,i])=>{const a=D.filter(r=>r[i]==2).length,b=D.filter(r=>r[i]==1).length;
+  return `<div class="s"><h2>${n}<b>${a}<small style="font-size:14px;font-weight:400"> 편 구독</small></b></h2><div class="tr"><div style="width:${a}%;background:${c}"></div><div style="width:${b}%;background:${c};opacity:.35"></div></div><p>${b?`대여·구매로만 ${b}편 더`:'대여·구매 없음'}</p></div>`}).join('');
+const F=[['all','전체',()=>1],...S.map(([n,,i])=>[String(i),n,(r,so)=>so?r[i]==2:r[i]>0]),['none','네 곳 모두 없음',r=>S.every(s=>!r[s[2]])]];
+let cur='all',so=false;
+try{const v=JSON.parse(localStorage.getItem('nyt100v')||'{}');if(F.some(f=>f[0]==v.f))cur=v.f;so=!!v.so}catch(e){}
+const fEl=document.getElementById('f'),q=document.getElementById('q'),soEl=document.getElementById('so');soEl.checked=so;
+function render(){
+  fEl.innerHTML=F.map(([k,l])=>`<button data-k="${k}" aria-pressed="${k==cur}">${l}</button>`).join('');
+  const t=q.value.trim().toLowerCase(),fn=F.find(f=>f[0]==cur)[2];
+  const rows=D.filter(r=>fn(r,so)&&(cur!='all'||!so||any(r))&&(!t||String(r[0])==t||r[1].toLowerCase().includes(t)||r[2].toLowerCase().includes(t)));
+  document.getElementById('count').textContent=`${rows.length}편`;
+  document.getElementById('list').innerHTML=rows.map(r=>{
+    const g=S.filter(s=>r[s[2]]).sort((a,b)=>r[b[2]]-r[a[2]]).map(([n,c,i])=>r[i]==2?`<span class="tag" style="background:${c}">${n}</span>`:`<span class="tag p">${n}</span>`).join('')||'<span class="no">네 곳 모두 없음</span>';
+    const w=r[8]==2?'<small>왓챠에서도 구독으로 볼 수 있음</small>':'';
+    return `<li><span class="rk">${r[0]}</span><div class="t"><a href="https://kinolights.com/season/${r[9]}" target="_blank" rel="noopener">${esc(r[1])}</a><small>${esc(r[2])} · ${r[3]}</small>${w}</div><div class="tg">${g}</div></li>`}).join('');
+  try{localStorage.setItem('nyt100v',JSON.stringify({f:cur,so}))}catch(e){}
+}
+fEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;render()});
+q.addEventListener('input',render);soEl.addEventListener('change',()=>{so=soEl.checked;render()});
+render();
+}
+</script>
+</body>
+</html>
